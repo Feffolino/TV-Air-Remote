@@ -77,7 +77,7 @@ python -m tv_air_remote --lang it    # Italian on-screen interface
 
 A window opens with the webcam image, the tracked hands, the current mode, the
 recognised gesture, the last key sent, the TV status and the list of commands
-available in the current mode. Press `q` or `ESC` to quit.
+available in the current mode. To quit, close the window or press `q` or `ESC`.
 
 On Windows, `quick-tests.bat` opens a menu with the most common runs: dry run,
 TV connection check, Wake-on-LAN, full run and the automated tests.

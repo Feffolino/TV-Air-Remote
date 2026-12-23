@@ -93,6 +93,7 @@ def run_loop(camera, recognizer, interpreter, tv, commands=None, language="en") 
     mode = interpreter.mode
     last_key = None
     failures = 0
+    window_seen = False
     while True:
         item = camera.read()
         if item is None:
@@ -116,6 +117,12 @@ def run_loop(camera, recognizer, interpreter, tv, commands=None, language="en") 
         cv2.imshow(WINDOW, frame)
         if cv2.waitKey(1) & 0xFF in QUIT_KEYS:
             return
+        # imshow would reopen a window closed with its X button. Some backends never
+        # report visibility, so only a window that was seen as visible can be "closed".
+        visible = cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) >= 1
+        if window_seen and not visible:
+            return
+        window_seen = visible
 
 
 if __name__ == "__main__":
